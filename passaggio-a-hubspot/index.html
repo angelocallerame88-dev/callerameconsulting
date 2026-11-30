@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Passaggio a HubSpot da Excel per PMI B2B | Callerame Consulting</title>
+<meta name="description" content="Dai fogli Excel a HubSpot: configurazione del CRM, anche nella versione gratuita, importazione dei dati e formazione al team. Check-up gratuito online.">
+<link rel="canonical" href="https://www.callerameconsulting.it/passaggio-a-hubspot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://www.callerameconsulting.it/passaggio-a-hubspot/">
+<meta property="og:site_name" content="Callerame Consulting">
+<meta property="og:title" content="Passaggio a HubSpot da Excel per PMI B2B | Callerame Consulting">
+<meta property="og:description" content="Dai fogli Excel a HubSpot: configurazione del CRM, anche nella versione gratuita, importazione dei dati e formazione al team. Check-up gratuito online.">
+<meta property="og:image" content="https://www.callerameconsulting.it/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{--bg:#f5f4f0;--surface:#fff;--ink:#0e1116;--ink-2:#2a2f38;--muted:#646b78;--line:#e4e2dc;--line-2:#d6d3cb;--ok:#17875a;--max:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Geist,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+.label{font-family:"Geist Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(2.2rem,5.4vw,3.8rem);margin:18px 0 22px}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;margin:56px 0 18px}
+.hl{color:var(--ok)}
+p{color:var(--ink-2)}
+.lead{font-size:1.18rem;color:var(--muted);max-width:36em}
+ul.list{list-style:none;display:grid;gap:12px}
+ul.list li{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:.98rem;padding:14px 22px;border-radius:12px;transition:transform .2s,box-shadow .2s}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgba(14,17,22,.6)}
+.btn-dark:hover{transform:translateY(-2px)}
+header{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.nav .btn{padding:10px 16px;font-size:.88rem}
+main{padding:clamp(48px,8vw,96px) 0 40px}
+.faq{margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:1.08rem;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .3s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted)}
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(32px,6vw,64px);margin:72px 0 0}
+.cta h2{margin:14px 0 14px;color:#fff}
+.cta p{color:#a9b0bc;max-width:34em}
+.cta .btn{background:#fff;color:var(--ink);margin-top:26px}
+.cta .label{color:#7fd3aa}
+footer{padding:36px 0 44px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:600px){.wrap{padding:0 16px}body{font-size:16px}.nav .btn{padding:9px 12px;font-size:.82rem}.cta .btn{width:100%;justify-content:center}}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.callerameconsulting.it/passaggio-a-hubspot/#servizio", "name": "Passaggio a HubSpot", "serviceType": "Implementazione CRM", "url": "https://www.callerameconsulting.it/passaggio-a-hubspot/", "description": "Dai fogli Excel a HubSpot: configurazione del CRM, anche nella versione gratuita, importazione dei dati e formazione al team. Check-up gratuito online.", "provider": {"@id": "https://www.callerameconsulting.it/#studio"}, "areaServed": {"@type": "Country", "name": "Italia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.callerameconsulting.it/"}, {"@type": "ListItem", "position": 2, "name": "Passaggio a HubSpot", "item": "https://www.callerameconsulting.it/passaggio-a-hubspot/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Devo pagare HubSpot?", "acceptedAnswer": {"@type": "Answer", "text": "No: si può partire dalla versione gratuita. Se servono funzioni dei piani a pagamento, te lo dico prima di iniziare."}}, {"@type": "Question", "name": "Perché HubSpot e non un altro CRM?", "acceptedAnswer": {"@type": "Answer", "text": "È il CRM che conosco a fondo, ed è adatto alle PMI che vogliono partire semplici e crescere."}}, {"@type": "Question", "name": "Quanto tempo serve?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende da quanti dati ci sono e da come vendete. Lo stimiamo nel check-up e lo trovi scritto nel preventivo."}}]}]}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="brand-mark">AC</span>Angelo Callerame</a>
+    <a class="btn btn-dark" href="https://www.linkedin.com/in/angelocallerame/" target="_blank" rel="noopener">Check-up gratuito</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <span class="label">Servizio · Passaggio a HubSpot</span>
+    <h1>Passaggio a HubSpot <span class="hl">quando i fogli non bastano più</span></h1>
+    <p class="lead">Excel funziona finché le trattative sono poche e le segue una persona. Quando il team cresce, i file si moltiplicano e nessuno ha più il quadro completo. Ti porto su HubSpot partendo da quello che hai.</p>
+
+    <h2>Quando serve</h2>
+    <ul class="list">
+      <li>Ogni commerciale ha il suo file.</li>
+      <li>Non sai quante trattative sono aperte e a che punto sono.</li>
+      <li>Le informazioni sui clienti sono sparse tra mail, fogli e telefono.</li>
+      <li>Vorresti un forecast, ma i dati non sono in un posto solo.</li>
+    </ul>
+
+    <h2>Cosa faccio</h2>
+    <ul class="list">
+      <li><strong>Processo:</strong> capisco come vendete oggi e disegno con te le fasi di vendita.</li>
+      <li><strong>Configurazione:</strong> pipeline, proprietà e utenti in HubSpot, anche nella versione gratuita.</li>
+      <li><strong>Dati:</strong> pulisco e importo quello che hai in Excel o nel gestionale.</li>
+      <li><strong>Team:</strong> formazione sull'uso quotidiano, con poche regole chiare.</li>
+    </ul>
+
+    <h2>Cosa ricevi</h2>
+    <p>HubSpot pronto all'uso con i tuoi dati dentro e la documentazione di come è configurato. Quando il CRM è a regime, si possono aggiungere <a href="/dashboard-forecast-hubspot/">dashboard e forecast</a>.</p>
+
+    <h2>Come si parte</h2>
+    <p>Con un check-up gratuito di 45 minuti in videochiamata. Poi, se ha senso, ricevi un preventivo con ambito e tempi definiti.</p>
+
+    <h2>Domande frequenti</h2>
+    <div class="faq">
+      <details><summary>Devo pagare HubSpot?<span class="pm">+</span></summary><p>No: si può partire dalla versione gratuita. Se servono funzioni dei piani a pagamento, te lo dico prima di iniziare.</p></details>
+      <details><summary>Perché HubSpot e non un altro CRM?<span class="pm">+</span></summary><p>È il CRM che conosco a fondo, ed è adatto alle PMI che vogliono partire semplici e crescere.</p></details>
+      <details><summary>Quanto tempo serve?<span class="pm">+</span></summary><p>Dipende da quanti dati ci sono e da come vendete. Lo stimiamo nel check-up e lo trovi scritto nel preventivo.</p></details>
+    </div>
+
+    <div class="cta">
+      <span class="label">Check-up gratuito · 45 minuti · videochiamata</span>
+      <h2>Mettiamo ordine nelle trattative.</h2>
+      <p>Scrivimi su LinkedIn: fissiamo una videochiamata, guardiamo i tuoi fogli e ti dico come li porterei su HubSpot.</p>
+      <a class="btn" href="https://www.linkedin.com/in/angelocallerame/" target="_blank" rel="noopener">Scrivimi su LinkedIn →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Angelo Callerame · Callerame Consulting</span>
+    <span><a href="/" style="color:inherit">Home</a> · <a href="/audit-crm-hubspot/" style="color:inherit">Audit CRM HubSpot</a> · <a href="/dashboard-forecast-hubspot/" style="color:inherit">Dashboard e forecast</a> · <a href="/automazioni-hubspot/" style="color:inherit">Automazioni HubSpot</a> · <a href="/passaggio-a-hubspot/" style="color:inherit">Passaggio a HubSpot</a> · Questo sito non usa cookie né strumenti di tracciamento.</span>
+  </div>
+</footer>
+</body>
+</html>

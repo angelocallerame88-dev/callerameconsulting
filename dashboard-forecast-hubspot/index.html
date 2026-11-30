@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dashboard e forecast HubSpot per PMI B2B | Callerame Consulting</title>
+<meta name="description" content="Dashboard commerciali e forecast delle vendite stimato sui dati storici, in HubSpot, Power BI o Looker Studio. Si parte da un check-up gratuito online.">
+<link rel="canonical" href="https://www.callerameconsulting.it/dashboard-forecast-hubspot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://www.callerameconsulting.it/dashboard-forecast-hubspot/">
+<meta property="og:site_name" content="Callerame Consulting">
+<meta property="og:title" content="Dashboard e forecast HubSpot per PMI B2B | Callerame Consulting">
+<meta property="og:description" content="Dashboard commerciali e forecast delle vendite stimato sui dati storici, in HubSpot, Power BI o Looker Studio. Si parte da un check-up gratuito online.">
+<meta property="og:image" content="https://www.callerameconsulting.it/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{--bg:#f5f4f0;--surface:#fff;--ink:#0e1116;--ink-2:#2a2f38;--muted:#646b78;--line:#e4e2dc;--line-2:#d6d3cb;--ok:#17875a;--max:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Geist,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+.label{font-family:"Geist Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(2.2rem,5.4vw,3.8rem);margin:18px 0 22px}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;margin:56px 0 18px}
+.hl{color:var(--ok)}
+p{color:var(--ink-2)}
+.lead{font-size:1.18rem;color:var(--muted);max-width:36em}
+ul.list{list-style:none;display:grid;gap:12px}
+ul.list li{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:.98rem;padding:14px 22px;border-radius:12px;transition:transform .2s,box-shadow .2s}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgba(14,17,22,.6)}
+.btn-dark:hover{transform:translateY(-2px)}
+header{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.nav .btn{padding:10px 16px;font-size:.88rem}
+main{padding:clamp(48px,8vw,96px) 0 40px}
+.faq{margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:1.08rem;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .3s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted)}
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(32px,6vw,64px);margin:72px 0 0}
+.cta h2{margin:14px 0 14px;color:#fff}
+.cta p{color:#a9b0bc;max-width:34em}
+.cta .btn{background:#fff;color:var(--ink);margin-top:26px}
+.cta .label{color:#7fd3aa}
+footer{padding:36px 0 44px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:600px){.wrap{padding:0 16px}body{font-size:16px}.nav .btn{padding:9px 12px;font-size:.82rem}.cta .btn{width:100%;justify-content:center}}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.callerameconsulting.it/dashboard-forecast-hubspot/#servizio", "name": "Dashboard e forecast delle vendite", "serviceType": "Dashboard e forecast", "url": "https://www.callerameconsulting.it/dashboard-forecast-hubspot/", "description": "Dashboard commerciali e forecast delle vendite stimato sui dati storici, in HubSpot, Power BI o Looker Studio. Si parte da un check-up gratuito online.", "provider": {"@id": "https://www.callerameconsulting.it/#studio"}, "areaServed": {"@type": "Country", "name": "Italia"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.callerameconsulting.it/"}, {"@type": "ListItem", "position": 2, "name": "Dashboard e forecast delle vendite", "item": "https://www.callerameconsulting.it/dashboard-forecast-hubspot/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Serve HubSpot a pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Alcune dashboard in HubSpot richiedono i piani Professional; in alternativa si usano Power BI o Looker Studio. Te lo dico già nel check-up."}}, {"@type": "Question", "name": "Quanto storico serve?", "acceptedAnswer": {"@type": "Answer", "text": "Di norma 12–24 mesi di trattative. Con meno dati il forecast è meno preciso: lo valutiamo insieme nel check-up."}}, {"@type": "Question", "name": "E se i dati nel CRM non sono puliti?", "acceptedAnswer": {"@type": "Answer", "text": "Si parte da un controllo della qualità dei dati, che è il primo passo dell'audit del CRM."}}]}]}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="brand-mark">AC</span>Angelo Callerame</a>
+    <a class="btn btn-dark" href="https://www.linkedin.com/in/angelocallerame/" target="_blank" rel="noopener">Check-up gratuito</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <span class="label">Servizio · Dashboard e forecast</span>
+    <h1>Dashboard e forecast <span class="hl">sui tuoi dati storici</span></h1>
+    <p class="lead">Un forecast fatto a sensazione si scopre sbagliato a fine trimestre. Una dashboard costruita sullo storico delle trattative ti dice prima dove stai andando e cosa guardare ogni settimana.</p>
+
+    <h2>Quando serve</h2>
+    <ul class="list">
+      <li>Il forecast si rifà a mano in un foglio, ogni mese da capo.</li>
+      <li>Le percentuali delle fasi sono state messe a occhio e nessuno le ha mai verificate.</li>
+      <li>In riunione ognuno porta i suoi numeri.</li>
+      <li>Ci si accorge delle trattative ferme quando è ormai tardi.</li>
+    </ul>
+
+    <h2>Cosa costruisco</h2>
+    <ul class="list">
+      <li><strong>Forecast stimato sullo storico:</strong> probabilità di chiusura calcolate su come sono andate davvero le trattative passate, non su percentuali fisse per fase.</li>
+      <li><strong>Salute dei deal:</strong> trattative ferme, date di chiusura scadute, importi mancanti.</li>
+      <li><strong>Pipeline:</strong> conversione tra le fasi e tempi di ciclo.</li>
+      <li><strong>Attività del team:</strong> chiamate, incontri e follow-up, se vengono registrati nel CRM.</li>
+    </ul>
+
+    <h2>Dove</h2>
+    <p>In HubSpot, Power BI o Looker Studio, in base a quello che usi già. Se non hai un CRM, si parte da Excel o dal gestionale.</p>
+
+    <h2>Cosa ricevi</h2>
+    <p>Dashboard che si aggiornano da sole e restano nel tuo spazio di lavoro: dati e report sono tuoi. Ti mostro come leggerle e come usarle nella riunione commerciale della settimana.</p>
+
+    <h2>Come si parte</h2>
+    <p>Con un check-up gratuito di 45 minuti in videochiamata. Poi, se ha senso, ricevi un preventivo con ambito e tempi definiti.</p>
+
+    <h2>Domande frequenti</h2>
+    <div class="faq">
+      <details><summary>Serve HubSpot a pagamento?<span class="pm">+</span></summary><p>Alcune dashboard in HubSpot richiedono i piani Professional; in alternativa si usano Power BI o Looker Studio. Te lo dico già nel check-up.</p></details>
+      <details><summary>Quanto storico serve?<span class="pm">+</span></summary><p>Di norma 12–24 mesi di trattative. Con meno dati il forecast è meno preciso: lo valutiamo insieme nel check-up.</p></details>
+      <details><summary>E se i dati nel CRM non sono puliti?<span class="pm">+</span></summary><p>Si parte da un controllo della qualità dei dati, che è il primo passo dell'<a href="/audit-crm-hubspot/">audit del CRM</a>.</p></details>
+    </div>
+
+    <div class="cta">
+      <span class="label">Check-up gratuito · 45 minuti · videochiamata</span>
+      <h2>Vediamo dove stai andando.</h2>
+      <p>Scrivimi su LinkedIn: fissiamo una videochiamata, guardiamo insieme i tuoi dati e ti dico che forecast si può costruire.</p>
+      <a class="btn" href="https://www.linkedin.com/in/angelocallerame/" target="_blank" rel="noopener">Scrivimi su LinkedIn →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Angelo Callerame · Callerame Consulting</span>
+    <span><a href="/" style="color:inherit">Home</a> · <a href="/audit-crm-hubspot/" style="color:inherit">Audit CRM HubSpot</a> · <a href="/dashboard-forecast-hubspot/" style="color:inherit">Dashboard e forecast</a> · <a href="/automazioni-hubspot/" style="color:inherit">Automazioni HubSpot</a> · <a href="/passaggio-a-hubspot/" style="color:inherit">Passaggio a HubSpot</a> · Questo sito non usa cookie né strumenti di tracciamento.</span>
+  </div>
+</footer>
+</body>
+</html>
